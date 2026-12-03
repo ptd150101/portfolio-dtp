@@ -102,12 +102,29 @@
       <div class="container">
         <span class="section-label">Selected work</span>
         <h2 class="section-title">Products built around real constraints, not idealized demos.</h2>
-        <p class="section-intro">Two projects show the same engineering approach: preserve the reliable path, intervene only where necessary, and recover safely when platforms behave inconsistently.</p>
+        <p class="section-intro">Three products show how I approach AI, video and systems work: build for real constraints, make the result usable, and handle failure explicitly.</p>
 
         <div class="project-grid">
+          <article class="project-card kotoba reveal">
+            <div class="project-copy">
+              <span class="project-index">01 / Local AI product</span>
+              <h3 class="project-title">Kotoba Studio</h3>
+              <p class="project-description">Turns Japanese videos into editable bilingual lessons with Furigana, speech-aligned karaoke, Vietnamese translation and Anki exports. Built for native Windows and an RTX 3060.</p>
+              <div role="group" class="tech-list" aria-label="Technologies">
+                <span class="tech-chip">FastAPI</span><span class="tech-chip">React / TypeScript</span><span class="tech-chip">PyTorch CUDA</span><span class="tech-chip">FFmpeg</span><span class="tech-chip">SQLite</span>
+              </div>
+              <div class="button-row">
+                <a class="button primary" href="projects/kotoba-studio/">Read case study <span class="arrow">→</span></a>
+                <a class="button ghost" href="https://github.com/ptd150101/kotoba-studio" target="_blank" rel="noreferrer">Source ↗</a>
+              </div>
+            </div>
+            <div class="project-visual" role="group" aria-label="Kotoba Studio sample lesson preview">
+              <img src="assets/kotoba-lesson.png" width="1440" height="900" loading="lazy" decoding="async" alt="Kotoba Studio sample lesson showing Furigana, Vietnamese translation and the dialogue panel.">
+            </div>
+          </article>
           <article class="project-card translator reveal">
             <div class="project-copy">
-              <span class="project-index">01 / Featured project</span>
+              <span class="project-index">02 / Browser extension</span>
               <h3 class="project-title">Context Video Translator</h3>
               <p class="project-description">Translates native YouTube and Udemy captions with surrounding dialogue, then renders synchronized bilingual subtitles and optional Japanese study annotations.</p>
               <div role="group" class="tech-list" aria-label="Technologies">
@@ -125,7 +142,7 @@
 
           <article class="project-card remotekey reveal">
             <div class="project-copy">
-              <span class="project-index">02 / Cross-platform system</span>
+              <span class="project-index">03 / Cross-platform system</span>
               <h3 class="project-title">RemoteKey</h3>
               <p class="project-description">A shortcut-only Android-to-Windows input bridge that restores desktop key combinations consumed by Android while preserving the remote application’s native keyboard path.</p>
               <div role="group" class="tech-list" aria-label="Technologies">

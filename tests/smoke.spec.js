@@ -70,12 +70,35 @@ test('mobile navigation opens, closes with Escape, and does not overflow', async
 test('core content is readable without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const route of ['', 'projects/context-video-translator/', 'projects/remotekey/', 'resume/']) {
+  for (const route of ['', 'projects/context-video-translator/', 'projects/remotekey/', 'projects/kotoba-studio/', 'resume/']) {
     await page.goto(new URL(route, 'http://127.0.0.1:4173/portfolio-dtp/').toString());
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('main')).toBeVisible();
   }
   await context.close();
+});
+
+test('Kotoba case study and source link are reachable from selected work', async ({ page }) => {
+  await page.goto('');
+  const card = page.locator('.project-card.kotoba');
+  await expect(card.getByRole('heading', { name: 'Kotoba Studio' })).toBeVisible();
+  await expect(card.getByRole('link', { name: /Source/ })).toHaveAttribute('href', 'https://github.com/ptd150101/kotoba-studio');
+  await card.getByRole('link', { name: /Read case study/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Kotoba Studio' })).toBeVisible();
+  await expect(page.getByText('This is a UI demo, not a measured AI output.')).toBeVisible();
+});
+
+test('Kotoba card and case study fit desktop and mobile', async ({ page }) => {
+  for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('projects/kotoba-studio/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Kotoba Studio' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    for (const item of await page.locator('.reveal').all()) await item.scrollIntoViewIfNeeded();
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `test-results/kotoba-${name}.png`, fullPage: true });
+  }
 });
 
 test('skip link moves focus to main content', async ({ page }) => {

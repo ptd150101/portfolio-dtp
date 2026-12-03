@@ -288,6 +288,8 @@ button { color: inherit; }
 .project-visual { position: relative; min-height: 100%; padding: 30px; display: grid; place-items: center; overflow: hidden; }
 .project-card.translator .project-visual { background: radial-gradient(circle at 60% 40%, rgba(155,140,255,.18), transparent 48%); }
 .project-card.remotekey .project-visual { background: radial-gradient(circle at 50% 45%, rgba(102,228,167,.16), transparent 50%); }
+.project-card.kotoba .project-visual { background: #25203e; }
+.project-card.kotoba .project-visual img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 24px 56px rgba(0,0,0,.3); }
 
 .browser-mock { width: min(100%, 600px); border: 1px solid var(--line-strong); border-radius: 20px; background: #0a0d14; box-shadow: 0 35px 80px rgba(0,0,0,.45); overflow: hidden; transform: rotate(1.5deg); transition: transform .3s ease; }
 .project-card:hover .browser-mock { transform: rotate(0deg) scale(1.015); }
@@ -558,3 +560,8 @@ details p { padding: 0 20px 18px; margin: 0; }
   .resume-entry ul { margin-top: 5px; }
   .resume-entry-head { break-inside: avoid; }
 }
+
+/* Kotoba uses real app captures rather than an illustrated device mockup. */
+.kotoba-figure { margin: 0 0 24px; padding: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.kotoba-figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.kotoba-figure figcaption { padding: 10px 5px 2px; color: var(--muted); font-size: 12px; }

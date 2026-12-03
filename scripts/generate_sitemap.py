@@ -17,6 +17,7 @@ ROUTES = {
     "index.html": "/",
     "projects/context-video-translator/index.html": "/projects/context-video-translator/",
     "projects/remotekey/index.html": "/projects/remotekey/",
+    "projects/kotoba-studio/index.html": "/projects/kotoba-studio/",
     "resume/index.html": "/resume/",
     "privacy/index.html": "/privacy/",
 }

@@ -1,13 +1,15 @@
 # Đạt Tiến — Engineering Portfolio
 
-A multi-page static engineering portfolio presenting two product case studies:
+A multi-page static engineering portfolio presenting three product case studies:
 
+- **Kotoba Studio** — local Japanese video lessons with Furigana, Vietnamese translation and aligned karaoke.
 - **Context Video Translator** — context-aware bilingual subtitle extension for YouTube and Udemy.
 - **RemoteKey** — shortcut-only Android-to-Windows input bridge.
 
 ## Public pages
 
 - `/` — homepage, selected work, engineering principles, background and contact.
+- `/projects/kotoba-studio/` — local AI video-learning case study.
 - `/projects/context-video-translator/` — browser-extension and AI product case study.
 - `/projects/remotekey/` — Android, networking and Win32 product case study.
 - `/resume/` — print-friendly résumé with browser PDF export.
@@ -83,5 +85,6 @@ Operational details:
 
 ## Project sources
 
+- <https://github.com/ptd150101/kotoba-studio>
 - <https://github.com/ptd150101/context-video-translator>
 - <https://github.com/ptd150101/android-remote-keyboard>
