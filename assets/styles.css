@@ -564,4 +564,7 @@ details p { padding: 0 20px 18px; margin: 0; }
 /* Kotoba uses real app captures rather than an illustrated device mockup. */
 .kotoba-figure { margin: 0 0 24px; padding: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
 .kotoba-figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.kotoba-demo { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 10px; background: #121324; }
+.kotoba-demo-notes { margin: 0 0 24px; }
+.kotoba-demo-notes summary { cursor: pointer; }
 .kotoba-figure figcaption { padding: 10px 5px 2px; color: var(--muted); font-size: 12px; }

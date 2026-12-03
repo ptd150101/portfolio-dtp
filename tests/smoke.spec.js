@@ -109,3 +109,31 @@ test('skip link moves focus to main content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
+
+
+test('Kotoba demo plays from the production build and fits a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('projects/kotoba-studio/');
+  await page.getByRole('link', { name: /Watch the demo/ }).click();
+  await expect(page).toHaveURL(/#demo$/);
+  const video = page.locator('video.kotoba-demo');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('preload', 'none');
+  expect(await video.evaluate((element) => element.paused)).toBe(true);
+  await video.evaluate((element) => {
+    element.muted = true;
+    return element.play();
+  });
+  await expect.poll(() => video.evaluate((element) => element.currentTime)).toBeGreaterThan(0.1);
+  const shown = await video.evaluate((element) => {
+    element.pause();
+    const rect = element.getBoundingClientRect();
+    return { fits: rect.left >= 0 && rect.right <= innerWidth, duration: element.duration,
+      captions: element.textTracks[0]?.language };
+  });
+  expect(shown.fits).toBe(true);
+  expect(shown.duration).toBeGreaterThan(15);
+  expect(shown.captions).toBe('en');
+  await page.getByText('Read the walkthrough', { exact: true }).click();
+  await expect(page.getByText(/Choose Loop line/)).toBeVisible();
+});
