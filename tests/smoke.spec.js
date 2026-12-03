@@ -94,6 +94,9 @@ test('Kotoba card and case study fit desktop and mobile', async ({ page }) => {
     await page.goto('projects/kotoba-studio/');
     await expect(page.getByRole('heading', { level: 1, name: 'Kotoba Studio' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    for (const item of await page.locator('.reveal').all()) await item.scrollIntoViewIfNeeded();
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(450);
     await page.screenshot({ path: `test-results/kotoba-${name}.png`, fullPage: true });
   }
 });
