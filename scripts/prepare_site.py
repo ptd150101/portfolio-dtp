@@ -96,7 +96,7 @@ def schema_for(rel: str, canonical: str, site_url: str) -> dict | None:
     if rel == "index.html":
         return {"@context": "https://schema.org", "@type": "WebSite", "name": "Đạt Tiến — Engineering Portfolio", "url": canonical, "inLanguage": "en"}
     if rel.startswith("projects/"):
-        name = "Context Video Translator" if "context-video" in rel else "RemoteKey"
+        name = "Kotoba Studio" if "kotoba-studio" in rel else ("Context Video Translator" if "context-video" in rel else "RemoteKey")
         return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": site_url.rstrip("/") + "/"},
             {"@type": "ListItem", "position": 2, "name": "Projects", "item": site_url.rstrip("/") + "/#work"},

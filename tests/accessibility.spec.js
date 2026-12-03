@@ -5,6 +5,7 @@ const routes = [
   '',
   'projects/context-video-translator/',
   'projects/remotekey/',
+  'projects/kotoba-studio/',
   'resume/',
   'privacy/',
   '404.html',

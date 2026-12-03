@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotoba Studio — Japanese Video Learning Case Study by Đạt Tiến</title>
+  <meta name="description" content="Kotoba Studio case study: a local-first Japanese video learning application with Furigana, bilingual karaoke, forced alignment and native Windows setup.">
+  <meta name="theme-color" content="#080a0f">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kotoba Studio — Japanese Video Learning Case Study">
+  <meta property="og:description" content="A local-first pipeline from Japanese video to editable bilingual lessons with Furigana and synchronized karaoke.">
+  <meta property="og:image" content="https://ptd150101.github.io/portfolio-dtp/assets/kotoba-lesson.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/script.js" defer></script>
+  <link rel="canonical" href="https://ptd150101.github.io/portfolio-dtp/projects/kotoba-studio/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container nav-wrap">
+      <a class="brand" href="../../" aria-label="Đạt Tiến home"><span class="brand-mark">DT</span><span>Đạt Tiến</span></a>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="../../#work">Work</a><a href="../../#principles">Principles</a><a href="../../#about">About</a><a href="../../resume/">Résumé</a><a href="https://github.com/ptd150101/kotoba-studio" target="_blank" rel="noreferrer">Repository ↗</a>
+      </nav>
+      <div class="button-row"><button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">◑</button><button class="icon-button mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation">Menu</button></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="../../">Home</a><span>/</span><a href="../../#work">Projects</a><span>/</span><span>Kotoba Studio</span></div>
+        <div class="project-hero-grid">
+          <div class="reveal">
+            <span class="project-kicker">Local AI · Japanese learning · Windows</span>
+            <h1>Kotoba Studio</h1>
+            <p class="project-hero-copy">Turn Japanese videos into editable lessons with Furigana, Vietnamese translation and karaoke aligned to speech.</p>
+            <div class="project-meta">
+              <div class="meta-item"><span>Role</span><strong>Product &amp; engineering</strong></div>
+              <div class="meta-item"><span>Stack</span><strong>FastAPI · React · SQLite</strong></div>
+              <div class="meta-item"><span>Target</span><strong>Windows · RTX 3060</strong></div>
+            </div>
+            <div class="button-row"><a class="button primary" href="https://github.com/ptd150101/kotoba-studio" target="_blank" rel="noreferrer">View source ↗</a><a class="button" href="#approach">Explore the approach <span class="arrow">↓</span></a></div>
+          </div>
+          <figure class="kotoba-figure reveal"><a href="../../assets/kotoba-lesson.png" target="_blank" rel="noreferrer noopener"><img src="../../assets/kotoba-lesson.png" width="1440" height="900" loading="eager" fetchpriority="high" decoding="async" alt="Actual web app screenshot of the bundled sample lesson, showing Ruby text, translation and transcript."></a><figcaption>Real app screenshot of the bundled sample lesson. This is a UI demo, not a measured AI output.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <nav class="case-nav" aria-label="Case study sections"><div class="container case-nav-inner"><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#product">Product</a><a href="#engineering">Engineering</a><a href="#status">Status</a></div></nav>
+    <section class="case-section" id="problem"><div class="container case-grid"><div class="case-aside"><span class="section-label">01 · Problem</span><h2>Video subtitles are not lessons.</h2></div><div class="case-content"><p>Japanese video provides natural listening practice, but ordinary captions rarely combine readings, translation, word timing and useful replay controls. Copying lines into separate tools interrupts the learning flow. Kotoba Studio keeps those pieces next to the video and leaves the transcript editable when AI gets something wrong.</p></div></div></section>
+    <section class="case-section" id="approach"><div class="container case-grid"><div class="case-aside"><span class="section-label">02 · Pipeline</span><h2>Align speech before shaping subtitles.</h2></div><div class="case-content"><p>The local pipeline selects an audio track with FFmpeg, detects speech, optionally identifies speakers, transcribes Japanese with Ruby-ASR, aligns the transcript with Qwen3 Forced Aligner and translates into Vietnamese with Hy-MT3. Subtitle splitting and karaoke use the resulting timing rather than character-count estimates.</p><div class="architecture"><div class="arch-node"><strong>Input</strong><span>Video · audio track and channel selection</span></div><div class="arch-node"><strong>Speech</strong><span>VAD · diarization · Ruby-ASR with Furigana</span></div><div class="arch-node"><strong>Timing &amp; translation</strong><span>Qwen alignment · Hy-MT3 · validation</span></div><div class="arch-node"><strong>Learning output</strong><span>Editable lesson · ASS / MP4 · JSON · Anki</span></div></div><p>Failed or stale alignment falls back to static captions rather than displaying untrusted karaoke timing.</p></div></div></section>
+    <section class="case-section" id="product"><div class="container case-grid"><div class="case-aside"><span class="section-label">03 · Experience</span><h2>Built around the learner.</h2></div><div class="case-content"><p>The player supports seeking, sentence loop, playback speed, fullscreen and a live subtitle-size slider. Kanji and Furigana share highlight timing; the Vietnamese line follows the active subtitle page. Users can fix a sentence and realign it without rerunning the whole video.</p><figure class="kotoba-figure"><a href="../../assets/kotoba-home.png" target="_blank" rel="noreferrer noopener"><img src="../../assets/kotoba-home.png" width="1440" height="900" loading="lazy" decoding="async" alt="Actual Kotoba Studio home screen with a Japanese Ruby example and recent lesson card."></a><figcaption>Home screen of the running web app.</figcaption></figure><figure class="kotoba-figure"><a href="../../assets/kotoba-upload.png" target="_blank" rel="noreferrer noopener"><img src="../../assets/kotoba-upload.png" width="1440" height="900" loading="lazy" decoding="async" alt="Video upload dialog in the running Kotoba Studio web app."></a><figcaption>Video upload dialog.</figcaption></figure></div></div></section>
+    <section class="case-section" id="engineering"><div class="container case-grid"><div class="case-aside"><span class="section-label">04 · Engineering</span><h2>Native Windows, explicit trade-offs.</h2></div><div class="case-content"><p>Python dependencies are managed with <code>uv</code>. FastAPI and SQLite track projects, processing jobs, checkpoints and stage metrics. Provider settings show local availability and installation progress; pyannote's gated model uses an HF-token prompt. The Windows setup provisions the default models, CUDA PyTorch, llama.cpp and frontend dependencies without requiring WSL or Docker.</p><p>Playwright exercises the UI, backend tests cover alignment and processing behavior, and CI runs Chrome DevTools smoke checks plus a Windows file-lock test. Video export uses NVENC when available, with x264 fallback.</p></div></div></section>
+    <section class="case-section" id="status"><div class="container case-grid"><div class="case-aside"><span class="section-label">05 · Status</span><h2>What is verified.</h2></div><div class="case-content"><p>The application, UI and automated checks are available in the repository. The screenshots here were captured from the running web app; the pictured lesson is bundled demonstration content. Japanese speech accuracy and end-to-end throughput on the target RTX 3060 have not yet been published as measured benchmarks. I would not present the sample as evidence of model accuracy.</p><a class="button primary" href="https://github.com/ptd150101/kotoba-studio#try-it-on-windows-1011" target="_blank" rel="noreferrer">Read setup instructions ↗</a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><span>© 2026 Đạt Tiến</span><div class="footer-links"><a href="../../#work">Projects</a><a href="../../resume/">Résumé</a><a href="../../privacy/">Privacy</a></div></div></footer>
+</body>
+</html>
